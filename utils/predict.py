@@ -50,6 +50,12 @@ def extract_features(text):
         email_suspicious
     ]])
 
+def prepare_input(text, tfidf_vectorizer):
+    
+    text_vec = tfidf_vectorizer.transform([text])
+    num_vec = extract_features(text)
+
+    return hstack([text_vec, num_vec])
 
 def predict_voting(text, checkpoint):
 
@@ -57,15 +63,11 @@ def predict_voting(text, checkpoint):
     model = checkpoint["model"]
     threshold = checkpoint["threshold"]
 
-    text_vec = tfidf_vectorizer.transform([text])
-    num_vec = extract_features(text)
+    final_input = prepare_input(text, tfidf_vectorizer)
 
-    final_input = hstack([text_vec, num_vec])
+    prob = model.predict_proba(final_input)[0,1]
 
-    prob = model.predict_proba(final_input)[0][1]
-
-    pred = 1 if prob >= threshold else 0
-    return pred
+    return int(prob >= threshold)
 
 
 def predict_boosting(text, checkpoint):
@@ -79,16 +81,55 @@ def predict_boosting(text, checkpoint):
     w1, w2, w3 = checkpoint["weights"]
     threshold = checkpoint["threshold"]
 
+    final_input = prepare_input(text, tfidf_vectorizer)
+
+    p1 = model1.predict_proba(final_input)[0,1]
+    p2 = model2.predict_proba(final_input)[0,1]
+    p3 = model3.predict_proba(final_input)[0,1]
+
+    final_prob = w1*p1 + w2*p2 + w3*p3
+
+    return int(final_prob >= threshold)
+
+
+def predict_text_classification(text, model, tfidf_vectorizer, threshold):
+
     text_vec = tfidf_vectorizer.transform([text])
     num_vec = extract_features(text)
 
     final_input = hstack([text_vec, num_vec])
 
-    p1 = model1.predict_proba(final_input)[:,1]
-    p2 = model2.predict(final_input)
-    p3 = model3.predict(final_input)
+    prob = model.predict_proba(final_input)[0][1]
 
-    final_prob = w1*p1 + w2*p2 + w3*p3
+    pred = 1 if prob >= threshold else 0
 
-    pred = 1 if final_prob >= threshold else 0
+    return pred
+
+
+def predict_text_regression(text, model, tfidf_vectorizer, threshold):
+
+    text_vec = tfidf_vectorizer.transform([text])
+    num_vec = extract_features(text)
+
+    final_input = hstack([text_vec, num_vec])
+
+    score = model.predict(final_input)[0]
+
+    pred = 1 if score >= threshold else 0
+
+    return pred
+
+def predict_text_with_decision_function(text, model, tfidf_vectorizer, threshold=0.67):
+
+    text_vec = tfidf_vectorizer.transform([text])
+    num_vec = extract_features(text)
+
+    final_input = hstack([text_vec, num_vec])
+
+    score = model.decision_function(final_input)[0]
+
+    prob = 1 / (1 + np.exp(-score))
+
+    pred = 1 if prob >= threshold else 0
+
     return pred
