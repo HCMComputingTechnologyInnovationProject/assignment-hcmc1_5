@@ -63,6 +63,9 @@ def predict_voting(text, checkpoint):
     model = checkpoint["model"]
     threshold = checkpoint["threshold"]
 
+    if not hasattr(model, "multi_class"):
+        model.multi_class = "auto"
+
     final_input = prepare_input(text, tfidf_vectorizer)
 
     prob = model.predict_proba(final_input)[0,1]

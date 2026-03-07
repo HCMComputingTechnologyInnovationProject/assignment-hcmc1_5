@@ -2,7 +2,6 @@ import ember
 import lief
 import numpy as np
 import pefile
-import joblib
 from sklearn.feature_extraction import FeatureHasher
 
 
@@ -60,7 +59,6 @@ def preprocess_features(features, selector, drop_cols, scaler):
     selected_mask = selector.get_support()
     X = X[:, selected_mask]
 
-    # `drop_cols` may be saved as column names (training DataFrame) or indices.
     if drop_cols:
         first = next(iter(drop_cols))
 
@@ -113,6 +111,6 @@ def predict_file(file_path, model, selector, drop_cols, scaler, threshold=0.67):
     X = preprocess_features(features, selector, drop_cols, scaler)
 
     prob = model.predict_proba(X)[0,1]
-    pred = int(prob > threshold)
+    pred = int(prob < threshold)
 
     return pred, prob
