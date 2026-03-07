@@ -30,7 +30,7 @@ def extract_url_features_single(url):
         ext.subdomain.count('.') + 1 if ext.subdomain else 0
     ]
 
-def predict_url(url, model, scaler=None, tfidf=None, threshold=0):
+def predict_url(url, model, scaler=None, tfidf=None, threshold=0.67):
     if scaler is None or tfidf is None:
         raise ValueError(
             "predict_url requires both 'scaler' and 'tfidf'. "
