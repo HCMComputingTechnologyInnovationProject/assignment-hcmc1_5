@@ -84,8 +84,8 @@ def predict_boosting(text, checkpoint):
     final_input = prepare_input(text, tfidf_vectorizer)
 
     p1 = model1.predict_proba(final_input)[0,1]
-    p2 = model2.predict_proba(final_input)[0,1]
-    p3 = model3.predict_proba(final_input)[0,1]
+    p2 = model2.predict(final_input)[0]
+    p3 = model3.predict(final_input)[0]
 
     final_prob = w1*p1 + w2*p2 + w3*p3
 
