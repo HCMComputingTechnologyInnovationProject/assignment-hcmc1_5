@@ -1,0 +1,30 @@
+# Core scientific stack
+numpy
+scipy
+pandas
+
+# ML
+scikit-learn
+
+# URL utilities
+tldextract
+
+# PE / file feature extraction
+pefile
+lief
+ember
+
+# NLP / tokenization
+tiktoken
+
+# Deep learning
+torch
+tensorflow
+
+# Notebook environment
+jupyter
+ipykernel
+
+# Utilities
+requests
+tqdm
