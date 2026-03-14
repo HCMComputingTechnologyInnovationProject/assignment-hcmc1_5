@@ -12,7 +12,7 @@ tldextract
 # PE / file feature extraction
 pefile
 lief
-ember
+ember-ai
 
 # NLP / tokenization
 tiktoken
