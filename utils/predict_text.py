@@ -102,7 +102,11 @@ def predict_text_classification(text, model, tfidf_vectorizer, threshold):
 
     final_input = hstack([text_vec, num_vec])
 
-    prob = model.predict_proba(final_input)[0][1]
+    if hasattr(model, 'predict_proba'):
+        prob = model.predict_proba(final_input)[0][1]
+    else:
+        decision = model.decision_function(final_input)[0]
+        prob = 1 / (1 + np.exp(-decision))  # sigmoid
 
     pred = 1 if prob >= threshold else 0
 
