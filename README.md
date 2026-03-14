@@ -102,6 +102,10 @@ All datasets are stored under `dataset/`. Your exact dataset files may differ de
 
 ### 3.2 Create Virtual Environment
 
+You can set up the environment using either **Python venv** (option A) or **Anaconda/Conda** (option B).
+
+#### Option A — Python venv
+
 From the repository root:
 
 ```bash
@@ -117,6 +121,38 @@ source .venv/bin/activate
 # Windows (PowerShell)
 .\.venv\Scripts\Activate.ps1
 ```
+
+#### Option B — Anaconda / Conda
+
+1) Create a new conda environment (choose a name you like):
+
+```bash
+conda create -n cos30049-a2 python=3.12 -y
+```
+or
+
+```bash
+conda create -n cos30049-a2 python=3.13 -y
+```
+
+2) Activate it:
+
+```bash
+conda activate cos30049-a2
+```
+
+3) (Recommended) Ensure Jupyter uses this environment as a kernel:
+
+```bash
+python -m pip install ipykernel
+python -m ipykernel install --user --name cos30049-a2 --display-name "Python (cos30049-a2)"
+```
+
+Then select the **Python (cos30049-a2)** kernel when opening the notebooks.
+
+> Note: If you are using Anaconda Navigator / VSCode, you can also select the interpreter/kernel from the UI.
+
+or use extensions in VSCode to run notebooks
 
 ### 3.3 Install Dependencies
 
