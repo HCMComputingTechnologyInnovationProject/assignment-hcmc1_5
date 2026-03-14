@@ -1,4 +1,4 @@
 .DS_Store
-checkpoint/D4/
-*.pkl
 *.joblib
+
+checkpoint/D4/level1/
