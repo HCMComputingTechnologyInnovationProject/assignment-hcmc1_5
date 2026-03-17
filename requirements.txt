@@ -5,6 +5,8 @@ pandas
 
 # ML
 scikit-learn
+xgboost
+lightgbm
 
 # URL utilities
 tldextract
@@ -12,7 +14,7 @@ tldextract
 # PE / file feature extraction
 pefile
 lief
-ember-ai
+git+https://github.com/elastic/ember.git
 
 # NLP / tokenization
 tiktoken
@@ -28,3 +30,5 @@ ipykernel
 # Utilities
 requests
 tqdm
+gdown
+
